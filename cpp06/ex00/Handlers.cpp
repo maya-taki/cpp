@@ -6,11 +6,23 @@
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:39:50 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/11/28 02:32:06 by mtakiyos         ###   ########.fr       */
+/*   Updated: 2026/11/28 18:35:31 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.hpp"
+
+int	get_precision(const std::string &literal)
+{
+	size_t	dot = literal.find(".");
+	if (dot == std::string::npos)
+		return (1);
+	size_t	end = literal.length();
+	if (literal[end - 1] == 'f')
+		end -= 1;
+	int decimals = static_cast<int>(end - dot - 1);
+	return (decimals < 1? 1 : decimals);
+}
 
 void		handle_double(const std::string &literal)
 {
@@ -105,23 +117,12 @@ void	handle_impossible()
 	std::cout << "double: impossible" << std::endl;
 }
 
-int	get_precision(const std::string &literal)
-{
-	size_t	dot = literal.find(".");
-	if (dot == std::string::npos)
-		return (1);
-	size_t	end = literal.length();
-	if (literal[end - 1] == 'f')
-		end -= 1;
-	int decimals = static_cast<int>(end - dot - 1);
-	return (decimals < 1? 1 : decimals);
-}
-
 void	print_char(double c)
 {
+
 	if (c >= 32 && c <= 126)
 		std::cout << "char: '" << static_cast<char>(c) << "'" << std::endl;
-	else if (c >= 0 && (c == 31 || c == 127))
+	else if ((c >= 0 && c <= 31) || c == 127)
 		std::cout << "char: Non displayable" << std::endl;
 	else if (c < 0 || c > 127)
 		std::cout << "char: impossible" << std::endl;
@@ -152,6 +153,9 @@ void	print_float(double f, int deci)
 
 void	print_double(double d, int deci)
 {
+	double test = 42.1234567;
+
+	std::cout << test << std::endl;
 	std::cout << std::fixed << std::setprecision(1);
 	if (std::isinf(d) || std::isnan(d))
 		std::cout << "double: impossible" << std::endl;
