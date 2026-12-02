@@ -1,11 +1,14 @@
-NAME = ScalarConverter
+NAME = identify
 
 CXX = c++
 INCLUDE = -I includes
 FLAGS = -Wall -Wextra -Werror -fsanitize=address -std=c++98 $(INCLUDE)
 
 
-SRC =	ScalarConverter.cpp \
+SRC =	A.cpp \
+		B.cpp \
+		C.cpp \
+		Base.cpp \
 		main.cpp
 
 OBJDIR = obj
