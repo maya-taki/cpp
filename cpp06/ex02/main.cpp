@@ -6,7 +6,7 @@
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 21:50:03 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/12/01 22:02:27 by mtakiyos         ###   ########.fr       */
+/*   Updated: 2026/12/02 00:06:43 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,12 @@ int	main()
 {
 	std::srand((unsigned int)std::time(NULL));
 
-	for (int i = 0; i < 5; i++)
+	for (int i = 1; i < 11; i++)
 	{
+		if (i < 10)
+			std::cout << "[ Counter ]           " << i << std::endl;
+		else
+			std::cout << "[ Counter ]          " << i << std::endl;
 		Base *p = generate();
 
 		identify(*p);

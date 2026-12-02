@@ -6,7 +6,7 @@
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:31:26 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/12/01 22:36:44 by mtakiyos         ###   ########.fr       */
+/*   Updated: 2026/12/02 00:05:06 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,68 +44,59 @@ Base *generate(void)
 			break ;
 		}
 	}
-	std::cout << "generated: " << bases[rng] << std::endl;
+	std::cout << "Generated:            " << bases[rng] << std::endl;
 	return (res);
 }
 
 void identify(Base* p)
 {
-	A *ba = dynamic_cast<A*>(p);
-	if (ba != NULL) {
-		std::cout << &p << " = * of A" << std::endl;
+	try {
+		(void)dynamic_cast<A*>(p);
+		std::cout << p << " = * of A" << std::endl;
 		return ;
 	}
-
-	B *bb = dynamic_cast<B*>(p);
-	if (bb != NULL) {
-		std::cout << &p << " = * of B" << std::endl;
-		return ;
-	}
-
-	C *bc = dynamic_cast<C*>(p);
-	if (bc != NULL) {
-		std::cout << &p << " = * of B" << std::endl;
-		return ;
-	}
-	std::cout << "-> Error" << std::endl;
+	catch(std::exception &e) {}
 	
+	try {
+		(void)dynamic_cast<B*>(p);
+		std::cout << p << " = * of B" << std::endl;
+		return ;
+	}
+	catch(std::exception &e) {}
+	
+	try {
+		(void)dynamic_cast<C*>(p);
+		std::cout << p << " = * of C" << std::endl;
+		return ;
+	}
+	catch(std::exception &e) {}
+	
+	std::cout << "Unknown Error" << std::endl;	
 }
 
 void identify(Base& p)
 {
-	A *ba = dynamic_cast<A*>(&p);
 
-	if (ba != NULL) {
+	try {
+		(void)dynamic_cast<A &>(p);
 		std::cout << &p << " = & of A" << std::endl;
 		return ;
 	}
-
-	B *bb = dynamic_cast<B*>(&p);
-	if (bb != NULL) {
+	catch(std::exception &e) {}
+	
+	try {
+		(void)dynamic_cast<B &>(p);
 		std::cout << &p << " = & of B" << std::endl;
 		return ;
 	}
-
-	C *bc = dynamic_cast<C*>(&p);
-	if (bc != NULL) {
+	catch(std::exception &e) {}
+	
+	try {
+		(void)dynamic_cast<C &>(p);
 		std::cout << &p << " = & of C" << std::endl;
 		return ;
 	}
-	std::cout << "-> Error" << std::endl;
-}
-
-int	main()
-{
-	std::srand((unsigned int)std::time(NULL));
-
-	for (int i = 0; i < 5; i++)
-	{
-		Base *p = generate();
-
-		identify(*p);
-		identify(p);
-		std::cout << "\n";
-		delete (p);
-	}
-	return (0);
+	catch(std::exception &e) {}
+	
+	std::cout << "Unknown Error" << std::endl;
 }
