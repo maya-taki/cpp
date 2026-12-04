@@ -6,31 +6,30 @@
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:51:56 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/12/03 21:33:46 by mtakiyos         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:51:01 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef WHATEVER_HPP
 # define WHATEVER_HPP
 
-
+#include <iostream>
 #include <cstring>
 
-void	swap(size_t	a, size_t b)
-{
-	size_t	*temp;
 
-	*temp = a;
+template <typename T>
+void swap(T &a, T &b)
+{
+	T temp;
+	temp = a;
 	a = b;
-	b = *temp;
+	b = temp;
 }
-// size_t	
 
-int	main()
-{
-	size_t	subject1 =	1;
-	size_t	subject2 =	2;
-	
-}
+template <typename T>
+T min(T a, T b) { return (a > b ? b : a); }
+
+template <typename T>
+T max(T a, T b) { return (a > b ? a : b); }
 
 #endif

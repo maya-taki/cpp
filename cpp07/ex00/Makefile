@@ -1,12 +1,11 @@
-NAME = ScalarConverter
+NAME = Whatever
 
 CXX = c++
 INCLUDE = -I includes
 FLAGS = -Wall -Wextra -Werror -fsanitize=address -std=c++98 $(INCLUDE)
 
 
-SRC =	
-		main.cpp
+SRC =	main.cpp
 
 OBJDIR = obj
 OBJ = $(SRC:%.cpp=$(OBJDIR)/%.o)
@@ -25,7 +24,7 @@ clean:
 	@rm -rf $(OBJ) $(OBJDIR)
 
 fclean: clean
-	@rm -rf $(NAME)
+	@rm -rf $(NAME) 
 
 re: fclean all
 

@@ -6,14 +6,27 @@
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 20:51:09 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/12/03 21:33:53 by mtakiyos         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:33:21 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Whatever.hpp"
 
-// swap: Swaps the values of two given parameters. Does not return anything.
-// • min: Compares the two values passed as parameters and returns the smallest one.
-// If they are equal, it returns the second one.
-// • max: Compares the two values passed as parameters and returns the greatest one.
-// If they are equal, it returns the second one.
+int main( void )
+{
+	int a = 2;
+	int b = 3;
+	std::cout << "before:" << std::endl;
+	std::cout << "a = " << a << ", b = " << b << std::endl;
+	::swap(a, b);
+	std::cout << "a = " << a << ", b = " << b << std::endl;
+	std::cout << "min( a, b ) = " << ::min( a, b ) << std::endl;
+	std::cout << "max( a, b ) = " << ::max( a, b ) << std::endl;
+	std::string c = "chaine1";
+	std::string d = "chaine2";
+	::swap(c, d);
+	std::cout << "c = " << c << ", d = " << d << std::endl;
+	std::cout << "min( c, d ) = " << ::min( c, d ) << std::endl;
+	std::cout << "max( c, d ) = " << ::max( c, d ) << std::endl;
+	return (0);
+}
