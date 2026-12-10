@@ -6,7 +6,7 @@
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:31:26 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/12/02 00:05:06 by mtakiyos         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:04:58 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,32 +48,6 @@ Base *generate(void)
 	return (res);
 }
 
-void identify(Base* p)
-{
-	try {
-		(void)dynamic_cast<A*>(p);
-		std::cout << p << " = * of A" << std::endl;
-		return ;
-	}
-	catch(std::exception &e) {}
-	
-	try {
-		(void)dynamic_cast<B*>(p);
-		std::cout << p << " = * of B" << std::endl;
-		return ;
-	}
-	catch(std::exception &e) {}
-	
-	try {
-		(void)dynamic_cast<C*>(p);
-		std::cout << p << " = * of C" << std::endl;
-		return ;
-	}
-	catch(std::exception &e) {}
-	
-	std::cout << "Unknown Error" << std::endl;	
-}
-
 void identify(Base& p)
 {
 
@@ -99,4 +73,30 @@ void identify(Base& p)
 	catch(std::exception &e) {}
 	
 	std::cout << "Unknown Error" << std::endl;
+}
+
+void identify(Base* p)
+{
+	try {
+		(void)dynamic_cast<A &>(*p);
+		std::cout << p << " = * of A" << std::endl;
+		return ;
+	}
+	catch(std::exception &e) {}
+	
+	try {
+		(void)dynamic_cast<B &>(*p);
+		std::cout << p << " = * of B" << std::endl;
+		return ;
+	}
+	catch(std::exception &e) {}
+	
+	try {
+		(void)dynamic_cast<C &>(*p);
+		std::cout << p << " = * of C" << std::endl;
+		return ;
+	}
+	catch(std::exception &e) {}
+	
+	std::cout << "Unknown Error" << std::endl;	
 }

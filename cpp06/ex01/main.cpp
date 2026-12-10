@@ -6,22 +6,12 @@
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 23:31:18 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/11/30 21:06:49 by mtakiyos         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:13:36 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Data.hpp"
 #include "Serializer.hpp"
-
-uintptr_t	Serializer::serialize(Data* ptr)
-{
-	return (reinterpret_cast<uintptr_t>(ptr));
-}
-
-Data*	Serializer::deserialize(uintptr_t raw)
-{
-	return (reinterpret_cast<Data*>(raw));
-}
 
 int	main()
 {

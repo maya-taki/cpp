@@ -6,7 +6,7 @@
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 22:39:50 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/11/28 18:35:31 by mtakiyos         ###   ########.fr       */
+/*   Updated: 2026/12/10 19:16:56 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,9 +153,6 @@ void	print_float(double f, int deci)
 
 void	print_double(double d, int deci)
 {
-	double test = 42.1234567;
-
-	std::cout << test << std::endl;
 	std::cout << std::fixed << std::setprecision(1);
 	if (std::isinf(d) || std::isnan(d))
 		std::cout << "double: impossible" << std::endl;
