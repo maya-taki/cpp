@@ -5,10 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/14 17:25:12 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/12/14 17:35:12 by mtakiyos         ###   ########.fr       */
+/*   Created: 2026/12/14 17:37:23 by mtakiyos          #+#    #+#             */
+/*   Updated: 2026/12/14 17:37:23 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "Array.hpp"
 #include <ctime>
@@ -18,11 +19,11 @@
 
 int main()
 {
-	std::cout << "--- Empty Array Test ---" << std::endl;
+	std::cout << "=== Empty Array Test ===" << std::endl;
 	Array<int> emptyArray;
 	std::cout << "Size of empty array: " << emptyArray.size() << std::endl; 
 
-	std::cout << "\n--- Integer Array Test ---" << std::endl;
+	std::cout << "\n=== Integer Array Test ===" << std::endl;
 	Array<int> intArray(5);
 	for (unsigned int i = 0; i < intArray.size(); i++)
 		intArray[i] = i * 10;
@@ -31,7 +32,7 @@ int main()
 		std::cout << intArray[i] << " ";
 	std::cout << std::endl;
 
-	std::cout << "\n--- Deep Copy Test ---" << std::endl;
+	std::cout << "\n=== Deep Copy Test ===" << std::endl;
 	Array<int> copyArray = intArray;
 	copyArray[0] = 999;
 	std::cout << "Original first element: " << intArray[0] << 
@@ -39,14 +40,14 @@ int main()
 	std::cout << "Copied first element: " << copyArray[0] << 
 	" (should be 999)" << std::endl;
 
-	std::cout << "\n--- Out of Range Test ---" << std::endl;
+	std::cout << "\n=== Out of Range Test ===" << std::endl;
 	try {
 		std::cout << "Trying to acess index 10: " << std::endl;
 		std::cout << intArray[10] << std::endl;
 	} catch (const std::exception &e) {
 		std::cout << "Caught exception: " << e.what() << std::endl;
 	}
-	std::cout << "\n--- String Array Test ---" << std::endl;
+	std::cout << "\n=== String Array Test ===" << std::endl;
 	Array<std::string> stringArray(3);
 	stringArray[0] = "Hello";
 	stringArray[1] = "World";
