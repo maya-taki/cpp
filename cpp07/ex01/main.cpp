@@ -6,11 +6,11 @@
 /*   By: mtakiyos <mtakiyos@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 22:12:39 by mtakiyos          #+#    #+#             */
-/*   Updated: 2026/12/14 03:53:12 by mtakiyos         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:51:02 by mtakiyos         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "iter.hpp"
+#include "Iter.hpp"
 
 template <typename T>
 void	print(T &n) { std::cout << n << std::endl; }
@@ -28,30 +28,32 @@ int	main(void)
 
 	iter(arr, 5, print<int>);
 	
-	std::cout << "\n" << std::endl;
+	std::cout << "\n";
 	iter(arr, 5, multiply_by_ten);
 	iter(arr, 5, print<int>);
 
-	std::cout << "\n" << std::endl;
+	std::cout << "\n";
 	char letters[] = {'a', 'b', 'c', 'd', 'e'};
 
 	iter(letters, 5, print<char>);
 
-	std::cout << "\n" << std::endl;
+	std::cout << "\n";
 	iter(letters, 5, capitalize);
 	iter(letters, 5, print<char>);
 	
 
-	std::cout << "\n" << std::endl;
-	std::string	names[] =	{"Albert", 
-							"Bruce",
-							"Clark",
-							"Duncan",
-							"Elliot"};
+	std::cout << "\n";
+	std::string	names[] = {
+		"Albert", 
+		"Bruce",
+		"Clark",
+		"Duncan",
+		"Elliot"
+	};
 
 	iter(names, 5, print<std::string>);
 
-	std::cout << "\n" << std::endl;
+	std::cout << "\n";
 	iter(names, 5, add_exclamation);
 	iter(names, 5, print<std::string>);	
 
